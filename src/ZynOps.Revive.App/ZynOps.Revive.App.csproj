@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ZynOps.Revive.SystemScanner\ZynOps.Revive.SystemScanner.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.HardwareDetection\ZynOps.Revive.HardwareDetection.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.CleanupEngine\ZynOps.Revive.CleanupEngine.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.StartupManager\ZynOps.Revive.StartupManager.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.ProcessManager\ZynOps.Revive.ProcessManager.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.ServiceManager\ZynOps.Revive.ServiceManager.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.SecurityEngine\ZynOps.Revive.SecurityEngine.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.RepairEngine\ZynOps.Revive.RepairEngine.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.OptimizationEngine\ZynOps.Revive.OptimizationEngine.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.RecoveryEngine\ZynOps.Revive.RecoveryEngine.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.UpdateManager\ZynOps.Revive.UpdateManager.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.Infrastructure\ZynOps.Revive.Infrastructure.csproj" />
+    <ProjectReference Include="..\ZynOps.Revive.Core\ZynOps.Revive.Core.csproj" />
+  </ItemGroup>
+
+</Project>

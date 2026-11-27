@@ -1,0 +1,320 @@
+<UserControl x:Class="ZynOps.Revive.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ZynOps.Revive.App.ViewModels">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,6,12">
+
+            <!-- Header & Scan Hero Card -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Health Score Badge -->
+                    <Border Grid.Column="0" Width="84" Height="84" CornerRadius="14"
+                            Background="{DynamicResource BgPrimaryBrush}"
+                            BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" Margin="0,0,18,0">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding HealthScore}" FontSize="28" FontWeight="Bold"
+                                       HorizontalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="HEALTH" FontSize="10" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Title & Summary -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding HealthStatusLabel}" FontSize="20" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <Border Background="{DynamicResource BgPrimaryBrush}"
+                                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                    BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="12,0,0,0"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="{Binding HardwareTierBadge}" FontSize="11.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentBrush}"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding HealthSummary}" FontSize="13.5" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{Binding StatusBanner}" FontSize="12"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                    </StackPanel>
+
+                    <!-- Scan Button -->
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="16,0,0,0">
+                        <Button Content="Scan My PC"
+                                Command="{Binding ScanMyPcCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                MinWidth="150"/>
+                        <TextBlock Text="{Binding LastScanText, StringFormat='Last scan: {0}'}"
+                                   FontSize="11" HorizontalAlignment="Center" Margin="0,6,0,0"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Live Resource Utilization (4-Column Grid) -->
+            <UniformGrid Columns="4" Margin="0,0,0,16">
+                <!-- CPU -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="CPU UTILIZATION" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBlock Text="{Binding CpuUsageText}" FontSize="24" FontWeight="Bold"
+                                   Margin="0,6,0,8" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <ProgressBar Value="{Binding CpuUsagePercent}" Style="{StaticResource MetricProgressBarStyle}"/>
+                        <TextBlock Text="{Binding CpuName}" FontSize="11.5" TextTrimming="CharacterEllipsis"
+                                   Margin="0,8,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- RAM -->
+                <Border Style="{StaticResource CardStyle}" Margin="4,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="MEMORY (RAM)" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBlock Text="{Binding RamUsagePercent, StringFormat='{}{0:F0}%'}" FontSize="24" FontWeight="Bold"
+                                   Margin="0,6,0,8" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <ProgressBar Value="{Binding RamUsagePercent}" Style="{StaticResource MetricProgressBarStyle}"/>
+                        <TextBlock Text="{Binding RamUsageText}" FontSize="11.5" TextTrimming="CharacterEllipsis"
+                                   Margin="0,8,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- System Drive -->
+                <Border Style="{StaticResource CardStyle}" Margin="4,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="SYSTEM DRIVE" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBlock Text="{Binding SystemDriveUsedPercent, StringFormat='{}{0:F0}%'}" FontSize="24" FontWeight="Bold"
+                                   Margin="0,6,0,8" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <ProgressBar Value="{Binding SystemDriveUsedPercent}" Style="{StaticResource MetricProgressBarStyle}"/>
+                        <TextBlock Text="{Binding SystemDriveFreeText}" FontSize="11.5"
+                                   Margin="0,8,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Processes & Uptime -->
+                <Border Style="{StaticResource CardStyle}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="ACTIVE SYSTEM" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBlock Text="{Binding RunningProcessesCount, StringFormat='{}{0} Procs'}" FontSize="24" FontWeight="Bold"
+                                   Margin="0,6,0,8" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding UptimeText, StringFormat='Uptime: {0}'}" FontSize="12.5" FontWeight="Medium"
+                                   Foreground="{DynamicResource AccentBrush}"/>
+                        <TextBlock Text="{Binding StartupAppsCount, StringFormat='{}{0} startup entries'}" FontSize="11.5"
+                                   Margin="0,4,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Hardware & Windows Specifications + System Summary -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.4*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Hardware & OS Specs -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Hardware &amp; Windows Specifications" FontSize="15" FontWeight="SemiBold"
+                                   Margin="0,0,0,12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Operating System" FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding WindowsVersionText}" FontSize="13" FontWeight="Medium"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{Binding WindowsSupportNote}" FontSize="11.5" TextWrapping="Wrap"
+                                           Margin="0,2,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,6,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Processor (CPU)" FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding CpuName}" FontSize="13" FontWeight="Medium"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{Binding CpuDetails}" FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,6,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Memory (RAM)" FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding RamSummary}" FontSize="13" FontWeight="Medium"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </Grid>
+
+                        <Grid Margin="0,6,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Graphics (GPU)" FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding GpuName}" FontSize="13" FontWeight="Medium"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{Binding GpuDetails}" FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Motherboard" FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding MotherboardText}" FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Security & Software Overview -->
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="System Posture" FontSize="15" FontWeight="SemiBold"
+                                   Margin="0,0,0,12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                        <Border Background="{DynamicResource BgPrimaryBrush}" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="SECURITY STATUS" FontSize="10.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding SecurityStatusText}" FontSize="13" FontWeight="SemiBold"
+                                           TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource SuccessBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <UniformGrid Columns="2" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource BgPrimaryBrush}" CornerRadius="8" Padding="12" Margin="0,0,5,0">
+                                <StackPanel>
+                                    <TextBlock Text="STARTUP APPS" FontSize="10.5" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMutedBrush}"/>
+                                    <TextBlock Text="{Binding StartupAppsCount}" FontSize="22" FontWeight="Bold"
+                                               Margin="0,4,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource BgPrimaryBrush}" CornerRadius="8" Padding="12" Margin="5,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="INSTALLED APPS" FontSize="10.5" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMutedBrush}"/>
+                                    <TextBlock Text="{Binding InstalledAppsCount}" FontSize="22" FontWeight="Bold"
+                                               Margin="0,4,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Background="{DynamicResource BgPrimaryBrush}" CornerRadius="8" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="OPTIMIZATION PROFILE" FontSize="10.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextMutedBrush}"/>
+                                <TextBlock Text="{Binding HardwareTierReason}" FontSize="12" TextWrapping="Wrap"
+                                           Margin="0,4,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Storage Drives -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Storage Devices" FontSize="15" FontWeight="SemiBold"
+                               Margin="0,0,0,12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <ItemsControl ItemsSource="{Binding StorageDrives}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:StorageDriveDisplay}">
+                                <Border Background="{DynamicResource BgPrimaryBrush}"
+                                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                        BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Model}" FontSize="13.5" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <Border Background="{DynamicResource BgCardBrush}"
+                                                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                                        BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="10,0,0,0">
+                                                    <TextBlock Text="{Binding MediaTypeLabel}" FontSize="10.5" FontWeight="Bold"
+                                                               Foreground="{DynamicResource AccentBrush}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding VolumesSummary}" FontSize="12" Margin="0,4,0,0"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding CapacityText}" FontSize="13.5" FontWeight="Bold"
+                                                       HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Text="{Binding InterfaceType}" FontSize="11"
+                                                       HorizontalAlignment="Right" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Identified Issues -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Identified Findings" FontSize="15" FontWeight="SemiBold"
+                               Margin="0,0,0,12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <ItemsControl ItemsSource="{Binding IdentifiedIssues}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:IssueDisplay}">
+                                <Border Background="{DynamicResource BgPrimaryBrush}"
+                                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                        BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Background="{DynamicResource BgCardBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Severity}" FontSize="10.5" FontWeight="Bold"
+                                                           Foreground="{DynamicResource WarningBrush}"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Description}" FontSize="12.5" TextWrapping="Wrap"
+                                                   Margin="0,4,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{Binding Recommendation, StringFormat='Recommendation: {0}'}"
+                                                   FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                                                   Foreground="{DynamicResource AccentBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

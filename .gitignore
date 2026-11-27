@@ -1,0 +1,26 @@
+## .NET / Visual Studio / Rider
+bin/
+obj/
+out/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+TestResults/
+*.trx
+*.coverage
+
+## Local databases & logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+logs/
+
+## Installer output (keep scripts, exclude large compiled binaries from git)
+installer/Output/
+*.exe
+!installer/Output/.gitkeep

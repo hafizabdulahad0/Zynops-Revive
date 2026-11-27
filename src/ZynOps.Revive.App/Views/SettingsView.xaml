@@ -1,0 +1,83 @@
+<UserControl x:Class="ZynOps.Revive.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:ZynOps.Revive.Core.Models;assembly=ZynOps.Revive.Core">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,6,12">
+            <TextBlock Text="Settings &amp; Audit Log" FontSize="22" FontWeight="Bold"
+                       Margin="0,0,0,16" Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Appearance &amp; Local Storage" FontSize="15" FontWeight="SemiBold"
+                               Margin="0,0,0,12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Application Theme" FontSize="13.5" FontWeight="Medium"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding CurrentThemeName, StringFormat='Current theme: {0}'}" FontSize="12"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Switch Light / Dark"
+                                Command="{Binding SwitchThemeCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+                    </Grid>
+
+                    <StackPanel>
+                        <TextBlock Text="Local SQLite Database" FontSize="13.5" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding DatabasePath}" FontSize="12" TextWrapping="Wrap"
+                                   Margin="0,2,0,0" Foreground="{DynamicResource TextMutedBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="Operation Audit Log" FontSize="15" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <Button Content="Refresh" Command="{Binding LoadLogsCommand}"
+                                DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                Style="{StaticResource SecondaryButtonStyle}"/>
+                    </DockPanel>
+
+                    <ItemsControl ItemsSource="{Binding AuditLogs}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type models:AuditLogEntry}">
+                                <Border Background="{DynamicResource BgPrimaryBrush}"
+                                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                        BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="140"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="80"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Timestamp, StringFormat='{}{0:g}'}"
+                                                   FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Module}"
+                                                   FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Operation}"
+                                                   FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Details}"
+                                                   FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding Outcome}" HorizontalAlignment="Right"
+                                                   FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
